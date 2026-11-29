@@ -59,7 +59,10 @@ nav a:hover span{transform:translateY(-100%)}
 .deck{display:flex;gap:3vw;padding:6vh 4vw 2vh;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;cursor:grab}
 .deck:active{cursor:grabbing}
 .deck::-webkit-scrollbar{display:none}
-.card{flex:0 0 min(560px,78vw);scroll-snap-align:center;border-radius:20px;overflow:hidden;background:#1b1d1d;border:1px solid rgba(233,236,236,.12);transition:transform .5s cubic-bezier(.22,1,.36,1),border-color .3s;opacity:.55}
+.card{flex:0 0 min(560px,78vw);scroll-snap-align:center;border-radius:20px;overflow:hidden;background:#1b1d1d;border:1px solid rgba(233,236,236,.12);transition:transform .9s cubic-bezier(.22,1,.36,1),opacity .9s,border-color .3s;opacity:.55}
+.deck .card.pre{opacity:0;transform:translateY(90px)}
+.work-head h2{transition:transform .9s cubic-bezier(.22,1,.36,1),opacity .9s}
+.work-head h2.pre{opacity:0;transform:translateY(70px)}
 .card.active{opacity:1;transform:scale(1.02);border-color:rgba(233,236,236,.5)}
 .card .thumb{aspect-ratio:16/10;position:relative;overflow:hidden}
 .card .thumb i{position:absolute;inset:0;transition:transform .8s cubic-bezier(.22,1,.36,1)}
@@ -171,64 +174,98 @@ footer .bar{background:#111;color:#e9ecec;text-align:center;padding:16px;font-si
   <div class="bar">Wang ✤ (WIP 2019 - Present)</div>
 </footer>
 
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js"></script>
 <script>
-gsap.registerPlugin(ScrollTrigger);
-const lenis = new Lenis({ lerp: 0.09, smoothWheel: true });
-lenis.on('scroll', ScrollTrigger.update);
-gsap.ticker.add(t => lenis.raf(t * 1000));
-gsap.ticker.lagSmoothing(0);
+/* All scroll motion in plain vanilla JS — no external animation libraries,
+   so the effects run even if a CDN is blocked. */
+(function () {
+  var heroTitle = document.getElementById('heroTitle');
+  var heroImg = document.getElementById('heroImg');
+  var aboutTitle = document.getElementById('aboutTitle');
+  var intro = document.querySelector('.intro');
+  var p = document.getElementById('revealText');
+  /* Chinese has no spaces: reveal character by character. */
+  p.innerHTML = Array.prototype.map.call(p.textContent.trim(), function (w) {
+    return '<span class="w">' + w + '</span>';
+  }).join('');
+  var chars = p.querySelectorAll('.w');
+  function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
+  function onScroll() {
+    var vh = window.innerHeight, y = window.scrollY;
+    /* hero: title drifts up and fades, image grows */
+    var hero = document.querySelector('.hero');
+    var hp = clamp(y / Math.max(hero.offsetHeight - vh * 0.2, 1), 0, 1);
+    heroTitle.style.transform = 'translateY(' + (-hp * 120) + 'px)';
+    heroTitle.style.opacity = String(1 - hp * 0.85);
+    var r = heroImg.getBoundingClientRect();
+    var ip = clamp((vh - r.top) / (vh + r.height), 0, 1);
+    heroImg.style.transform = 'scale(' + (0.92 + ip * 0.08) + ') translateY(' + ((1 - ip) * 60 - 40) + 'px)';
+    /* intro: characters turn from grey to black with scroll */
+    var pr = intro.getBoundingClientRect();
+    var pp = clamp((vh * 0.8 - pr.top) / (pr.height + vh * 0.3), 0, 1);
+    var n = chars.length;
+    for (var i = 0; i < n; i++) chars[i].style.color = (i / n < pp) ? '#111111' : '#c2c6c6';
+    /* about title moves slower than the page (parallax) */
+    var ar = aboutTitle.getBoundingClientRect();
+    aboutTitle.style.transform = 'translateY(' + ((ar.top + ar.height / 2 - vh / 2) * 0.12) + 'px)';
+  }
+  var ticking = false;
+  function requestTick() { if (!ticking) { ticking = true; requestAnimationFrame(function () { onScroll(); ticking = false; }); } }
+  window.addEventListener('scroll', requestTick, { passive: true });
+  window.addEventListener('resize', requestTick);
+  onScroll();
 
-/* hero parallax */
-gsap.to('#heroTitle', { yPercent: -38, opacity: 0.15, ease: 'none',
-  scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
-gsap.fromTo('#heroImg', { scale: 0.92, y: 60 }, { scale: 1, y: -40, ease: 'none',
-  scrollTrigger: { trigger: '.hero-img', start: 'top bottom', end: 'bottom top', scrub: true } });
+  /* entrance: work header and cards rise in once (CSS transition, JS-gated so no-JS still shows them) */
+  var head = document.querySelector('.work-head h2');
+  var cards = Array.prototype.slice.call(document.querySelectorAll('.card'));
+  head.classList.add('pre');
+  cards.forEach(function (c) { c.classList.add('pre'); });
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.remove('pre'); io.unobserve(e.target); } });
+  }, { threshold: 0.15 });
+  io.observe(head);
+  cards.forEach(function (c) { io.observe(c); });
 
-/* word-by-word reveal */
-const p = document.getElementById('revealText');
-p.innerHTML = p.textContent.trim().split(/\s+/).map(w => `<span class="w">${w}</span>`).join(' ');
-gsap.to('#revealText .w', { color: '#111111', stagger: 0.06, ease: 'none',
-  scrollTrigger: { trigger: '.intro', start: 'top 75%', end: 'bottom 55%', scrub: true } });
+  /* work deck: swipe / arrows / click to select */
+  var deck = document.getElementById('deck');
+  var dots = Array.prototype.slice.call(document.getElementById('dots').children);
+  var active = 0, downX = 0, dragged = false;
+  function select(i, scroll) {
+    active = (i + cards.length) % cards.length;
+    cards.forEach(function (c, k) { c.classList.toggle('active', k === active); });
+    dots.forEach(function (d, k) { d.classList.toggle('on', k === active); });
+    if (scroll !== false) cards[active].scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+  }
+  deck.addEventListener('scroll', function () {
+    var best = 0, bd = 1e9;
+    cards.forEach(function (c, k) {
+      var d = Math.abs(c.getBoundingClientRect().left + c.offsetWidth / 2 - window.innerWidth / 2);
+      if (d < bd) { bd = d; best = k; }
+    });
+    if (best !== active) select(best, false);
+  }, { passive: true });
+  cards.forEach(function (c, k) {
+    c.addEventListener('click', function () {
+      if (dragged) return;
+      if (k === active && c.dataset.url) window.open(c.dataset.url, '_blank');
+      else select(k);
+    });
+  });
+  deck.addEventListener('pointerdown', function (e) { downX = e.clientX; dragged = false; });
+  deck.addEventListener('pointermove', function (e) { if (Math.abs(e.clientX - downX) > 8) dragged = true; });
+  document.getElementById('prevBtn').addEventListener('click', function () { select(active - 1); });
+  document.getElementById('nextBtn').addEventListener('click', function () { select(active + 1); });
+  dots.forEach(function (d, k) { d.addEventListener('click', function () { select(k); }); });
 
-/* about title parallax */
-gsap.fromTo('#aboutTitle', { yPercent: 24 }, { yPercent: -12, ease: 'none',
-  scrollTrigger: { trigger: '.about', start: 'top bottom', end: 'bottom top', scrub: true } });
-
-/* work deck: swipe / arrows / click to select */
-const deck = document.getElementById('deck');
-const cards = [...deck.querySelectorAll('.card')];
-const dots = [...document.getElementById('dots').children];
-let active = 0, downX = 0, dragged = false;
-function select(i, scroll = true) {
-  active = (i + cards.length) % cards.length;
-  cards.forEach((c, k) => c.classList.toggle('active', k === active));
-  dots.forEach((d, k) => d.classList.toggle('on', k === active));
-  if (scroll) cards[active].scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
-}
-deck.addEventListener('scroll', () => {
-  let best = 0, bd = 1e9;
-  cards.forEach((c, k) => { const d = Math.abs(c.getBoundingClientRect().left + c.offsetWidth / 2 - innerWidth / 2); if (d < bd) { bd = d; best = k; } });
-  if (best !== active) { active = best; cards.forEach((c, k) => c.classList.toggle('active', k === active)); dots.forEach((d, k) => d.classList.toggle('on', k === active)); }
-}, { passive: true });
-cards.forEach((c, k) => c.addEventListener('click', () => {
-  if (dragged) return;
-  if (k === active && c.dataset.url) window.open(c.dataset.url, '_blank');
-  else select(k);
-}));
-deck.addEventListener('pointerdown', e => { downX = e.clientX; dragged = false; });
-deck.addEventListener('pointermove', e => { if (Math.abs(e.clientX - downX) > 8) dragged = true; });
-document.getElementById('prevBtn').onclick = () => select(active - 1);
-document.getElementById('nextBtn').onclick = () => select(active + 1);
-dots.forEach((d, k) => d.onclick = () => select(k));
-
-/* custom cursor dot */
-const dot = document.getElementById('cursor');
-const dx = gsap.quickTo(dot, 'x', { duration: 0.18, ease: 'power3' }),
-      dy = gsap.quickTo(dot, 'y', { duration: 0.18, ease: 'power3' });
-addEventListener('mousemove', e => { dx(e.clientX); dy(e.clientY); });
+  /* custom cursor dot */
+  var dot = document.getElementById('cursor');
+  var mx = 0, my = 0, cx = 0, cy = 0;
+  window.addEventListener('mousemove', function (e) { mx = e.clientX; my = e.clientY; });
+  (function loop() {
+    cx += (mx - cx) * 0.2; cy += (my - cy) * 0.2;
+    dot.style.transform = 'translate(' + (cx - 6) + 'px,' + (cy - 6) + 'px)';
+    requestAnimationFrame(loop);
+  })();
+})();
 </script>
 </body>
 </html>
