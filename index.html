@@ -68,7 +68,7 @@ a{color:inherit;text-decoration:none;cursor:none}
 .dots i.on{background-color:#e9ecec;transform:scale(1.3)}
 
 /* about: avatar in the centre, tool icons ringed around it */
-.about { margin-top:100vh;padding:12vh 4vw 16vh;position:relative;overflow:hidden }
+.about { margin-top:60vh;padding:10vh 4vw 16vh;position:relative;overflow:hidden }
 .about-stage{position:relative;display:flex;align-items:center;justify-content:center;min-height:860px;max-width:1240px;margin:0 auto;will-change:transform}
 .about-core{position:relative;z-index:1;text-align:center;max-width:560px;padding:0 12px}
 .about-core h2{font-size:clamp(44px,6vw,84px);line-height:1;font-family:"Instrument Serif",serif;font-style:italic;font-weight:400;color:transparent;-webkit-text-stroke:1.5px var(--ink);margin:0 0 18px}
@@ -318,9 +318,15 @@ footer .bar{background:#111;color:#e9ecec;text-align:center;padding:16px;font-si
        centre rises gently) and scatters back out as you scroll up away.
        Progress comes from each piece's own layout top, not its transformed
        rect, so the animation can't feed back into itself. */
+    /* gate the fade on the ball: the stage scrolls in behind the black
+       ball, so without this every piece finishes fading in while still
+       covered and just pops in solid once uncovered. pBall is 0 until the
+       ball is 60% shrunk, then 0-1 as it finishes clearing; the pieces fade
+       and fly in as the ball lifts, and scatter/fade out as it regrows. */
+    var pBall = smooth(clamp((sp - 0.6) / 0.4, 0, 1));
     resumeEls.forEach(function (el) {
       var topVp = el._top - y;
-      var p = clamp((vh - topVp) / (vh * 0.45), 0, 1);
+      var p = clamp((vh - topVp) / (vh * 0.45), 0, 1) * pBall;
       var e = smooth(p);
       var dx = parseFloat(el.getAttribute('data-dx') || '0');
       var dy = parseFloat(el.getAttribute('data-dy') || '0');
