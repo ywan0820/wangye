@@ -67,17 +67,41 @@ a{color:inherit;text-decoration:none;cursor:none}
 .dots i{width:10px;height:10px;padding:6px;background-clip:content-box;border-radius:50%;background-color:rgba(233,236,236,.3);transition:.3s;cursor:pointer}
 .dots i.on{background-color:#e9ecec;transform:scale(1.3)}
 
-/* about */
-.about{margin-top:120vh;padding:60vh 4vw 14vh;position:relative;overflow:hidden}
-.about h2{font-size:clamp(56px,11vw,180px);line-height:.9;font-family:"Instrument Serif",serif;font-style:italic;font-weight:400;color:transparent;-webkit-text-stroke:1.5px var(--ink)}
-.about .row{display:grid;grid-template-columns:1fr 1.4fr;gap:5vw;margin-top:9vh;align-items:start}
-.portrait{aspect-ratio:4/5;border-radius:16px;background:linear-gradient(160deg,#c9c9c9,#5a5a5a);position:relative;overflow:hidden}
-.portrait::after{content:"WANG";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-family:"Archivo",sans-serif;font-weight:900;font-size:52px;letter-spacing:.1em;color:rgba(255,255,255,.75)}
-.about p{font-size:clamp(18px,1.9vw,26px);line-height:1.6;font-weight:500;max-width:640px}
-.about .facts{margin-top:32px;display:flex;flex-wrap:wrap;gap:10px}
-.about .facts span{border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-size:14px;font-weight:600}
-.about .mail{margin-top:32px;font-size:clamp(20px,2.2vw,30px);font-weight:600}
-.about .mail a{border-bottom:2px solid var(--ink)}
+/* resume (replaces the old About bio) */
+.about { margin-top:120vh;padding:26vh 4vw 18vh;position:relative;overflow:hidden }
+.resume{display:grid;grid-template-columns:220px 1fr;gap:56px 72px;max-width:1240px;margin:0 auto}
+.r-photo{grid-column:1;grid-row:1}
+.r-photo img{width:100%;aspect-ratio:145/174;object-fit:cover;border-radius:16px;display:block}
+.r-edu{grid-column:2;grid-row:1}
+.r-exp{grid-column:1/-1;grid-row:2}
+.r-tools{grid-column:1/-1;grid-row:3}
+.resume h3{font-size:clamp(28px,3vw,40px);font-weight:700;letter-spacing:.02em;margin:0 0 28px}
+.r-item + .r-item{border-top:1px solid var(--line);padding-top:22px;margin-top:22px}
+.r-line{display:flex;align-items:baseline;gap:12px 24px;flex-wrap:wrap}
+.r-what{font-size:clamp(20px,2vw,26px);font-weight:700}
+.r-role{font-size:clamp(16px,1.6vw,20px);color:#545557}
+.r-when{margin-left:auto;font-size:clamp(15px,1.5vw,19px);color:#545557}
+.r-where{margin-top:8px;font-size:clamp(17px,1.7vw,21px)}
+.r-points{margin:18px 0 0;padding-left:22px;display:grid;gap:12px;font-size:clamp(16px,1.6vw,20px);line-height:1.6}
+.r-icons{display:flex;flex-wrap:wrap;gap:18px}
+.tool{width:68px;height:68px;flex:none}
+.tool svg{width:100%;height:100%;display:block}
+.tile{width:100%;height:100%;border-radius:14px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:24px}
+.tile-dark{background:#1e1e1e}
+.tile-ps{background:#001e36;color:#31a8ff}
+.tile-ae{background:#00005b;color:#9991ff}
+.tile-pr{background:#00005b;color:#ea77ff}
+.tile-canva{background:linear-gradient(135deg,#00c4cc,#7d2ae8);color:#fff;font-size:15px}
+.tile-spss{background:#1f3864;color:#fff;font-size:15px}
+.tile-dark svg.figma-mark{height:42px;width:auto}
+.tile-dark svg.capcut-mark{height:auto;width:42px}
+@media (max-width:760px){
+  .resume{grid-template-columns:1fr;gap:40px}
+  .r-photo{grid-column:1;grid-row:1;max-width:220px}
+  .r-edu{grid-column:1;grid-row:2}
+  .r-exp{grid-column:1;grid-row:3}
+  .r-tools{grid-column:1;grid-row:4}
+}
 footer{padding:0 4vw}
 footer h2{font-size:clamp(56px,11vw,180px);line-height:.95;font-family:"Instrument Serif",serif;font-style:italic;font-weight:400;color:transparent;-webkit-text-stroke:1.5px var(--ink);text-align:center;padding:6vh 0 4vh}
 footer .socials{display:flex;justify-content:center;gap:26px;font-size:14px;font-weight:600;padding-bottom:6vh}
@@ -158,13 +182,59 @@ footer .bar{background:#111;color:#e9ecec;text-align:center;padding:16px;font-si
 </section>
 
 <section class="about" id="about">
-  <h2 id="aboutTitle">About</h2>
-  <div class="row">
-    <div class="portrait"></div>
-    <div>
-      <p>你好，我是 Wang。一名数字产品设计师，专注于 AI 设计工作流和设计系统。从平面印刷起步，经过视频与动效，现在把心思放在有思考的交互上，做让人想一直滑下去的网页体验。</p>
-      <div class="facts"><span>Product Design</span><span>Web Interaction</span><span>Motion</span><span>Design Systems</span><span>Sydney</span></div>
-      <p class="mail" id="contact">hello@wang.design — <a href="mailto:hello@wang.design">发邮件给我</a></p>
+  <div class="resume">
+    <div class="r-photo rv" data-dx="-1" data-dy="-1"><img src="data:image/webp;base64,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" alt="王一铭"></div>
+    <div class="r-edu rv" data-dx="-1" data-dy="0">
+      <h3>教育经历</h3>
+      <div class="r-item"><div class="r-line"><span class="r-what">交互设计 · 硕士</span><span class="r-when">2026.02 — 2028</span></div><div class="r-where">悉尼大学</div></div>
+      <div class="r-item"><div class="r-line"><span class="r-what">心理学 · 本科</span><span class="r-when">2021.09 — 2025.06</span></div><div class="r-where">齐鲁师范学院</div></div>
+    </div>
+    <div class="r-exp rv" data-dx="1" data-dy="0">
+      <h3>实习经历</h3>
+      <div class="r-item"><div class="r-line"><span class="r-what">济南市文化东路小学</span><span class="r-role">心理老师</span><span class="r-when">2024.03 — 2024.07</span></div>
+        <ul class="r-points"><li>参与济南市教体局关于学生厌学与拒学的研究，参与编制厌学问卷。</li><li>在校内主持学生团体心理辅导。</li><li>为 4 名需重点关注的学生提供沙盘咨询，持续一个学期。</li></ul>
+      </div>
+    </div>
+    <div class="r-tools">
+      <h3 class="rv" data-dx="0" data-dy="1">软件工具</h3>
+      <div class="r-icons"><div class="tool rv" data-dx="-0.5" data-dy="1" data-delay="0"><div class="tile tile-ps">Ps</div></div><div class="tool rv" data-dx="0" data-dy="1" data-delay="35"><div class="tile tile-ae">Ae</div></div><div class="tool rv" data-dx="0.5" data-dy="1" data-delay="70"><div class="tile tile-pr">Pr</div></div><div class="tool rv" data-dx="-0.5" data-dy="1" data-delay="105"><div class="tile tile-dark"><svg class="figma-mark" viewBox="0 0 29.5652 44.3478" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Frame" clip-path="url(#clip0_0_16)">
+<path id="Vector" d="M7.3913 0H14.7826V14.7826H7.3913C5.43101 14.7826 3.551 14.0039 2.16486 12.6177C0.778724 11.2316 0 9.3516 0 7.3913C0 5.43101 0.778724 3.551 2.16486 2.16486C3.551 0.778724 5.43101 0 7.3913 0Z" fill="#F24E1E"/>
+<path id="Vector_2" d="M14.7826 6.63426e-06H22.1739C24.1342 6.63426e-06 26.0142 0.778731 27.4003 2.16487C28.7865 3.55101 29.5652 5.43101 29.5652 7.39131C29.5652 9.35161 28.7865 11.2316 27.4003 12.6178C26.0142 14.0039 24.1342 14.7826 22.1739 14.7826H14.7826V6.63426e-06Z" fill="#FF7262"/>
+<path id="Vector_3" d="M7.39129 14.7826H14.7826V29.5652H7.39129C5.43099 29.5652 3.55099 28.7865 2.16485 27.4004C0.778709 26.0142 -1.59222e-05 24.1342 -1.59222e-05 22.1739C-1.59222e-05 20.2136 0.778709 18.3336 2.16485 16.9475C3.55099 15.5613 5.43099 14.7826 7.39129 14.7826Z" fill="#A259FF"/>
+<path id="Vector_4" d="M22.1739 29.5652C26.256 29.5652 29.5652 26.256 29.5652 22.1739C29.5652 18.0918 26.256 14.7826 22.1739 14.7826C18.0918 14.7826 14.7826 18.0918 14.7826 22.1739C14.7826 26.256 18.0918 29.5652 22.1739 29.5652Z" fill="#1ABCFE"/>
+<path id="Vector_5" d="M7.39129 29.5652H14.7826V36.9565C14.7826 38.4184 14.3491 39.8474 13.5369 41.0629C12.7248 42.2784 11.5704 43.2258 10.2198 43.7852C8.86924 44.3446 7.38309 44.491 5.94932 44.2058C4.51555 43.9206 3.19854 43.2167 2.16485 42.183C1.13116 41.1493 0.427204 39.8323 0.142009 38.3985C-0.143186 36.9647 0.00318661 35.4786 0.562617 34.128C1.12205 32.7774 2.06941 31.623 3.2849 30.8109C4.5004 29.9987 5.92943 29.5652 7.39129 29.5652Z" fill="#0ACF83"/>
+</g>
+<defs>
+<clipPath id="clip0_0_16">
+<rect width="29.5652" height="44.3478" fill="white"/>
+</clipPath>
+</defs>
+</svg>
+</div></div><div class="tool rv" data-dx="0" data-dy="1" data-delay="140"><div class="tile tile-canva">Canva</div></div><div class="tool rv" data-dx="0.5" data-dy="1" data-delay="175"><svg viewBox="0 0 68 68" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Codex">
+<path id="Vector" d="M56 0H12C5.37258 0 0 5.37258 0 12V56C0 62.6274 5.37258 68 12 68H56C62.6274 68 68 62.6274 68 56V12C68 5.37258 62.6274 0 56 0Z" fill="#E7F2FF"/>
+<path id="Vector_2" d="M26.8243 12.8378C28.5904 12.112 30.5128 11.8501 32.4087 12.077C34.8525 12.3575 37.0305 13.397 38.9427 15.1937C38.9684 15.2181 38.9998 15.2357 39.034 15.245C39.0683 15.2542 39.1043 15.2549 39.1388 15.2468C41.7202 14.6125 44.2025 14.8362 46.584 15.9178L46.6995 15.9728L46.9818 16.1122C49.4697 17.401 51.2535 19.3572 52.3315 21.9752C52.8412 23.22 53.0978 24.5198 53.1033 25.8728C53.1393 26.8803 53.0281 27.8876 52.7733 28.863C52.7608 28.9127 52.7609 28.9648 52.7737 29.0144C52.7865 29.0641 52.8116 29.1097 52.8467 29.1472C54.2879 30.6084 55.2903 32.4447 55.7397 34.4473C56.4455 37.9325 55.7213 41.0748 53.5708 43.8707L53.2372 44.274C51.8129 45.9049 49.9434 47.0844 47.8582 47.6675C47.8126 47.6806 47.7709 47.7044 47.7365 47.737C47.702 47.7695 47.6759 47.8098 47.6602 47.8545C47.1927 49.2038 46.7233 50.3552 45.8507 51.5065C43.6525 54.4068 40.4203 56.0202 36.7793 56C33.8772 55.9853 31.305 54.9238 29.061 52.8173C29.027 52.7861 28.9854 52.7643 28.9404 52.754C28.8954 52.7437 28.8485 52.7453 28.8043 52.7587C27.8547 53.0648 26.8977 53.1088 25.8637 53.0978C24.2117 53.0845 22.5846 52.6945 21.1062 51.9575C19.5586 51.1899 18.2115 50.0719 17.1718 48.6923C16.7997 48.1992 16.4312 47.7353 16.1617 47.1872C15.79 46.4316 15.4863 45.6444 15.2542 44.835C14.7668 42.9956 14.7561 41.0624 15.223 39.2177C15.2381 39.1741 15.2431 39.1277 15.2377 39.082C15.2286 39.0365 15.2047 38.9952 15.1698 38.9647C14.0397 37.8215 13.1758 36.4431 12.6398 34.9277C12.2849 33.9946 12.0789 33.0115 12.0293 32.0145C11.9407 30.7016 12.057 29.3829 12.374 28.1058C13.199 25.3852 14.7738 23.2512 17.0985 21.702C17.6155 21.3573 18.1068 21.0897 18.5688 20.899C19.0932 20.679 19.6193 20.4957 20.1473 20.3417C20.1851 20.3305 20.2195 20.31 20.2473 20.2822C20.2752 20.2543 20.2956 20.2199 20.3068 20.1822C20.7072 18.7429 21.3958 17.4001 22.3308 16.235C23.5775 14.684 25.0753 13.551 26.8243 12.8378ZM25.3503 27.2295C25.1456 26.8714 24.8071 26.6093 24.4091 26.5008C24.0111 26.3923 23.5864 26.4464 23.2282 26.6511C22.8701 26.8558 22.608 27.1944 22.4995 27.5923C22.3911 27.9903 22.4451 28.4151 22.6498 28.7732L25.7555 34.209L22.6608 39.4303C22.4711 39.7841 22.4254 40.1976 22.5333 40.5843C22.6412 40.971 22.8943 41.301 23.2398 41.5055C23.5853 41.7099 23.9965 41.773 24.3874 41.6815C24.7783 41.5899 25.1187 41.3509 25.3375 41.0143L28.8942 35.0157C29.0344 34.7791 29.1095 34.5096 29.1118 34.2346C29.114 33.9595 29.0434 33.6888 28.907 33.45L25.3503 27.2295ZM35.3347 38.6695C34.9386 38.6931 34.5664 38.867 34.2943 39.1558C34.0222 39.4446 33.8706 39.8264 33.8706 40.2232C33.8706 40.62 34.0222 41.0019 34.2943 41.2907C34.5664 41.5795 34.9386 41.7534 35.3347 41.777H44.2227C44.6219 41.7576 44.9984 41.5853 45.2741 41.2959C45.5498 41.0065 45.7036 40.6221 45.7036 40.2223C45.7036 39.8226 45.5498 39.4382 45.2741 39.1488C44.9984 38.8593 44.6219 38.6871 44.2227 38.6677H35.3347V38.6695Z" fill-rule="evenodd" clip-rule="evenodd" fill="#166BD5"/>
+</g>
+</svg>
+</div><div class="tool rv" data-dx="-0.5" data-dy="1" data-delay="210"><svg viewBox="0 0 68 68" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Claude">
+<path id="Vector" d="M56 0H12C5.37258 0 0 5.37258 0 12V56C0 62.6274 5.37258 68 12 68H56C62.6274 68 68 62.6274 68 56V12C68 5.37258 62.6274 0 56 0Z" fill="#F7ECE6"/>
+<path id="Vector_2" d="M20.6332 41.2508L29.2865 36.398L29.4332 35.9763L29.2865 35.7417H28.8667L27.4183 35.6537L22.472 35.5198L18.1838 35.342L14.0295 35.1183L12.9827 34.8965L12 33.604L12.1008 32.9587L12.9808 32.3702L14.2385 32.4802L17.0252 32.669L21.2015 32.9587L24.2302 33.1365L28.72 33.604H29.4332L29.534 33.3162L29.2883 33.1365L29.0995 32.9587L24.7765 30.0327L20.0978 26.938L17.6485 25.156L16.3212 24.2558L15.6538 23.4088L15.3642 21.5608L16.5668 20.2372L18.182 20.3472L18.5945 20.459L20.2317 21.7167L23.7297 24.4227L28.2965 27.7832L28.9657 28.3405L29.2315 28.1517L29.2663 28.0178L28.9657 27.5155L26.4815 23.0312L23.8305 18.4662L22.6498 16.5742L22.3382 15.4393C22.2194 15.0035 22.1554 14.5545 22.1475 14.1028L23.5188 12.2457L24.276 12L26.102 12.2457L26.872 12.913L28.0087 15.5053L29.8457 19.5918L32.6965 25.1468L33.5325 26.7932L33.978 28.3185L34.1448 28.786H34.4345V28.5183L34.6692 25.3907L35.1037 21.5498L35.5253 16.609L35.672 15.2157L36.3613 13.5473L37.7308 12.6453L38.8015 13.1587L39.6815 14.4145L39.5587 15.2285L39.0343 18.622L38.0095 23.9442L37.3422 27.5045H37.7308L38.1763 27.0608L39.9822 24.6665L43.0108 20.8825L44.3492 19.3792L45.9075 17.7218L46.9103 16.9317H48.8042L50.1975 19.0015L49.5742 21.1392L47.6235 23.6087L46.0083 25.7023L43.691 28.819L42.2427 31.3123L42.3765 31.514L42.7212 31.4773L47.9572 30.3663L50.786 29.853L54.1612 29.2755L55.6883 29.9868L55.8552 30.711L55.2538 32.1905L51.644 33.0815L47.4108 33.9285L41.106 35.419L41.029 35.474L41.1188 35.5858L43.9587 35.8535L45.1723 35.9195H48.146L53.6827 36.332L55.131 37.289L56 38.4587L55.8552 39.3478L53.6277 40.4845L50.621 39.7713L43.6012 38.103L41.1958 37.4998H40.8622V37.7015L42.866 39.6595L46.5437 42.9778L51.1435 47.2495L51.3763 48.3092L50.786 49.1433L50.1627 49.0535L46.1202 46.0157L44.56 44.6462L41.029 41.6762H40.7943V41.9878L41.6083 43.1777L45.9075 49.6328L46.1312 51.6128L45.8195 52.26L44.7048 52.6505L43.4802 52.4268L40.9612 48.8977L38.367 44.9248L36.2715 41.3627L36.0148 41.5093L34.7792 54.8083L34.1998 55.4867L32.8633 56L31.7505 55.1548L31.1602 53.7853L31.7505 51.0793L32.4637 47.552L33.0412 44.747L33.5655 41.2637L33.8772 40.105L33.8552 40.028L33.5985 40.061L30.9695 43.6672L26.9728 49.0663L23.8085 52.4488L23.0495 52.7495L21.735 52.0712L21.8578 50.8575L22.593 49.7777L26.971 44.2117L29.611 40.7613L31.316 38.7703L31.305 38.4807H31.2042L19.5753 46.0267L17.5037 46.2943L16.6108 45.4583L16.7227 44.0907L17.1462 43.6452L20.6442 41.2398L20.6332 41.2508Z" fill-rule="evenodd" clip-rule="evenodd" fill="#D97757"/>
+</g>
+</svg>
+</div><div class="tool rv" data-dx="0" data-dy="1" data-delay="245"><svg viewBox="0 0 68 68" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Muse">
+<path id="Vector" d="M56 0H12C5.37258 0 0 5.37258 0 12V56C0 62.6274 5.37258 68 12 68H56C62.6274 68 68 62.6274 68 56V12C68 5.37258 62.6274 0 56 0Z" fill="#EAF2FF"/>
+<path id="Vector_2" d="M21.8203 17.7383C23.5535 17.7383 24.793 19.0916 24.793 21.2149C24.7929 23.3377 24.4506 25.2527 23.8828 29.3184C23.4757 32.167 22.7776 36.5161 22.4863 38.3242C23.0455 37.2551 24.3556 34.7563 24.5879 34.2871C27.3319 28.7493 30.1915 23.8021 31.0156 22.4922C32.1085 20.7434 33.0698 20.043 34.5567 20.043C35.3289 20.043 36.2476 20.4331 36.7031 20.9531C37.3205 21.659 37.4492 22.7969 37.4277 24.0371C37.3954 25.9395 37.1488 28.9727 36.8105 32.3535C36.66 33.8587 36.3695 36.9312 36.1738 38.9922C37.9304 35.8495 41.1812 30.0692 42.4922 28.0508C43.6349 26.2913 44.7837 25.1583 46.3281 25.1582C47.6606 25.1582 49.3028 26.1 49.2051 28.6035C49.0611 32.2987 48.5283 40.3471 48.2851 43.959C49.9198 41.5798 52.0661 38.0581 52.8711 36.7344C53.685 35.3958 54.52 34.314 55.7871 34.2773C57.0874 34.2398 57.9582 35.1237 57.998 36.4883C58.0374 37.8533 57.2241 39.3883 56.1445 41.1309C54.973 43.0219 53.6618 45.0459 52.0664 46.9356C50.4711 48.8251 49.005 50.2615 46.7676 50.2617C44.7637 50.2617 43.3537 48.9301 43.2558 46.4922C43.2049 45.2147 43.4466 42.4674 43.6289 40.3203C43.84 37.834 44.0951 35.4333 44.2734 33.8457C42.5122 37.071 38.8048 43.8244 37.1367 46.4609C35.5045 49.0403 34.7092 49.9489 32.9863 49.9492C31.2629 49.9492 30.5068 48.708 30.4824 46.8399C30.4548 44.8137 31.9769 32.6474 32.4922 28.5938C31.6568 30.3816 29.6027 34.7707 28.3144 37.3809C27.0682 39.9066 24.9779 44.2709 23.4609 46.7851C22.3681 48.5965 21.1404 49.9491 19.3203 49.9492C17.5001 49.9492 16.4727 48.7256 16.4727 46.7578C16.4727 44.7901 17.0424 41.5116 17.6543 37.4453C17.9603 35.4775 18.3092 33.3344 18.7031 31.0605C18.9916 29.415 19.4927 26.5201 19.8008 24.7422C18.401 26.9219 15.8817 30.8453 15.1152 32.0273C14.2629 33.342 13.498 34.3005 12.2305 34.3008C10.8318 34.3008 10.0003 33.2091 10 31.9414C10 30.6737 10.6448 29.6965 11.6914 27.9766C13.0355 25.7663 15.4517 22.7536 16.7754 21.1719C18.3355 19.3078 19.8947 17.7385 21.8203 17.7383Z" fill-rule="evenodd" clip-rule="evenodd" fill="#0064E0"/>
+</g>
+</svg>
+</div><div class="tool rv" data-dx="0.5" data-dy="1" data-delay="280"><div class="tile tile-dark"><svg class="capcut-mark" viewBox="0 0 44.3478 36.9565" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Frame">
+<path id="Vector" d="M2.9565 5.91305H35.4782L3.69563 29.5652H36.9565M2.9565 7.39131L40.6522 30.3044M36.2174 6.65218L41.3913 2.95653" stroke-width="4.43478" stroke-linejoin="round" stroke="white"/>
+</g>
+</svg>
+</div></div><div class="tool rv" data-dx="-0.5" data-dy="1" data-delay="315"><div class="tile tile-spss">SPSS</div></div></div>
     </div>
   </div>
 </section>
@@ -180,7 +250,6 @@ footer .bar{background:#111;color:#e9ecec;text-align:center;padding:16px;font-si
    so the effects run even if a CDN is blocked. */
 (function () {
   var heroTitle = document.getElementById('heroTitle');
-  var aboutTitle = document.getElementById('aboutTitle');
   var cloudsSec = document.getElementById('clouds');
   var aboutSec = document.getElementById('about');
   var workSec = document.getElementById('work');
@@ -225,6 +294,14 @@ footer .bar{background:#111;color:#e9ecec;text-align:center;padding:16px;font-si
     mouseY = (e.clientY / window.innerHeight - 0.5) * 2;
     requestCloudTick();
   });
+  /* resume pieces: remember each piece's layout top (unaffected by its own
+     transform); re-measure on resize and once fonts settle. */
+  var resumeEls = Array.prototype.slice.call(document.querySelectorAll('.resume .rv'));
+  function resumeTop(el) { var t = 0, n = el; while (n) { t += n.offsetTop; n = n.offsetParent; } return t; }
+  function measureResume() { resumeEls.forEach(function (el) { el._top = resumeTop(el); }); }
+  measureResume();
+  window.addEventListener('resize', measureResume);
+  window.addEventListener('load', measureResume);
   function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
   function smooth(t) { return t * t * (3 - 2 * t); }
   function onScroll() {
@@ -252,18 +329,21 @@ footer .bar{background:#111;color:#e9ecec;text-align:center;padding:16px;font-si
     var sp = clamp((y - (worksBottom + vh * 0.2)) / (vh * 0.6), 0, 1);
     ball.style.transform = 'translateY(' + (-sp * vh * 0.3).toFixed(0) + 'px) scale(' + ((0.1 + bIn * 0.4 + grow * 22) * (1 - sp)).toFixed(2) + ')';
     ball.style.opacity = (bIn * (1 - smooth(clamp((sp - 0.7) / 0.3, 0, 1)))).toFixed(2);
-    /* about title moves slower than the page (parallax) and starts huge,
-       shrinking to normal size as it reaches the middle of the screen.
-       Positions come from layout (offsetTop), not the transformed rect,
-       so the scale is a true 1.9 -> 1.0 and the parallax can't feed back. */
-    var titleDocTop = aboutSec.offsetTop + aboutTitle.offsetTop;
-    var titleTopVp = titleDocTop - y;
-    var titleCenterVp = titleDocTop + aboutTitle.offsetHeight / 2 - y;
-    var aScale = 1 + clamp((titleTopVp - vh * 0.5) / (vh * 0.5), 0, 1) * 0.9;
-    /* negative factor: the title drifts DOWN as you scroll, so it moves at half
-       speed; the downward drift is capped so it never covers the portrait */
-    var drift = Math.max(-120, Math.min(40, -(titleCenterVp - vh / 2) * 0.5));
-    aboutTitle.style.transform = 'translateY(' + drift.toFixed(0) + 'px) scale(' + aScale.toFixed(3) + ')';
+    /* resume: each piece flies in from its own direction as it enters the
+       viewport (photo top-left, education left, internships right, tools
+       bottom), and scatters back out as you scroll up away. Progress comes
+       from each piece's own layout top, not its transformed rect, so the
+       animation can't feed back into itself. */
+    resumeEls.forEach(function (el) {
+      var topVp = el._top - y;
+      var delay = parseFloat(el.getAttribute('data-delay') || '0');
+      var p = clamp((vh - topVp - delay) / (vh * 0.45), 0, 1);
+      var e = smooth(p);
+      var dx = parseFloat(el.getAttribute('data-dx') || '0');
+      var dy = parseFloat(el.getAttribute('data-dy') || '0');
+      el.style.transform = 'translate(' + (dx * 28 * (1 - e)).toFixed(1) + 'vw,' + (dy * 26 * (1 - e)).toFixed(1) + 'vh)';
+      el.style.opacity = e.toFixed(2);
+    });
   }
   var ticking = false;
   function requestTick() { if (!ticking) { ticking = true; requestAnimationFrame(function () { onScroll(); ticking = false; }); } }
