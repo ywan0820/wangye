@@ -24,9 +24,8 @@ a{color:inherit;text-decoration:none;cursor:none}
 .hero::before,.hero::after{content:"";position:absolute;top:0;bottom:0;width:1px;background:var(--line)}
 .hero::before{left:33.3vw}.hero::after{left:66.6vw}
 .hero h1{font-size:clamp(64px,18vw,380px);line-height:.92;letter-spacing:-.02em;font-weight:900;font-family:"Archivo",sans-serif;position:relative;z-index:2;white-space:nowrap}
-.hero h1 em{font-family:"Instrument Serif",serif;font-style:italic;font-weight:400;letter-spacing:0}
-.hero h1 .glitch{display:inline-block;position:relative}
-.hero h1 .glitch::after{content:"";position:absolute;left:12%;top:8%;bottom:8%;width:3px;background:var(--ink);opacity:.55}
+.hero h1 .ch{display:inline-block;transition:transform .7s cubic-bezier(.22,1,.36,1),opacity .7s,filter .7s;will-change:transform,opacity,filter}
+.hero h1 .ch.smoke{transform:translate(var(--dx),var(--dy)) rotate(var(--rr)) scale(.92);opacity:0;filter:blur(8px);transition-duration:.45s}
 .visual{padding:0 4vw 6vh}
 .hero-img{position:relative;z-index:1;height:72vh;border-radius:20px;overflow:hidden;background:linear-gradient(160deg,#fdf6ec 0%,#f3e2c8 34%,#a8c8a0 62%,#7fae8e 100%)}
 .hero-img .flowers{position:absolute;inset:0;background-image:radial-gradient(circle at 20% 80%,#fff 0 6px,transparent 7px),radial-gradient(circle at 70% 60%,#fff 0 5px,transparent 6px),radial-gradient(circle at 40% 30%,#ffe9f0 0 5px,transparent 6px),radial-gradient(circle at 85% 85%,#fff 0 7px,transparent 8px);background-size:340px 260px,300px 300px,260px 220px,380px 300px;opacity:.9}
@@ -99,7 +98,7 @@ footer .bar{background:#111;color:#e9ecec;text-align:center;padding:16px;font-si
 <div id="cursor"></div>
 
 <header class="hero">
-  <h1 id="heroTitle">portfoli<em class="glitch">o</em></h1>
+  <h1 id="heroTitle"><span class="ch">p</span><span class="ch">o</span><span class="ch">r</span><span class="ch">t</span><span class="ch">f</span><span class="ch">o</span><span class="ch">l</span><span class="ch">i</span><span class="ch">o</span></h1>
 </header>
 
 <section class="visual"><div class="hero-img" id="heroImg"><div class="flowers"></div><div class="mac"></div></div></section>
@@ -194,6 +193,25 @@ footer .bar{background:#111;color:#e9ecec;text-align:center;padding:16px;font-si
   window.addEventListener('scroll', requestTick, { passive: true });
   window.addEventListener('resize', requestTick);
   onScroll();
+
+  /* hero smoke: letters near the cursor dissolve like smoke, then reform */
+  var heroChars = Array.prototype.slice.call(heroTitle.querySelectorAll('.ch'));
+  heroChars.forEach(function (c) {
+    c.style.setProperty('--dx', (Math.random() * 70 - 35).toFixed(0) + 'px');
+    c.style.setProperty('--dy', (-(30 + Math.random() * 60)).toFixed(0) + 'px');
+    c.style.setProperty('--rr', (Math.random() * 20 - 10).toFixed(0) + 'deg');
+  });
+  var heroEl = document.querySelector('.hero');
+  heroEl.addEventListener('mousemove', function (e) {
+    heroChars.forEach(function (c) {
+      var r = c.getBoundingClientRect();
+      var cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+      c.classList.toggle('smoke', Math.hypot(e.clientX - cx, e.clientY - cy) < 110);
+    });
+  });
+  heroEl.addEventListener('mouseleave', function () {
+    heroChars.forEach(function (c) { c.classList.remove('smoke'); });
+  });
 
   /* entrance: work header and cards rise in once (CSS transition, JS-gated so no-JS still shows them) */
   var head = document.querySelector('.work-head h2');
