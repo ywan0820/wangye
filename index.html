@@ -124,7 +124,7 @@ footer .bar{background:#111;color:#e9ecec;text-align:center;padding:16px;font-si
     <div class="arrows"><button id="prevBtn" type="button" aria-label="上一个">←</button><button id="nextBtn" type="button" aria-label="下一个">→</button></div>
   </div>
   <div class="deck" id="deck">
-    <a class="card" href="projects/reed-to-meet/index.html">
+    <a class="card active" href="projects/reed-to-meet/index.html">
       <div class="thumb"><img src="assets/reed-to-meet.webp" alt="Reed to Meet — Wolli Creek station installation" loading="lazy" decoding="async"><b>(01)</b></div>
       <div class="body"><h3>Reed to Meet</h3>
       <p>Wolli Creek 车站的互动芦苇装置，让路过的人通过触摸点亮芦苇，开启一次自然的邻里互动。</p>
@@ -311,7 +311,7 @@ footer .bar{background:#111;color:#e9ecec;text-align:center;padding:16px;font-si
   var active = 0, downX = 0, dragged = false, programmaticUntil = 0;
   function select(i, scroll) {
     active = (i + cards.length) % cards.length;
-    cards.forEach(function (c, k) { if (k !== active) c.classList.remove('active'); });
+    cards.forEach(function (c, k) { c.classList.toggle('active', k === active); });
     dots.forEach(function (d, k) { d.classList.toggle('on', k === active); });
     /* Clicking a card 2 away used to stop on the middle card: the smooth
        scroll past it fired the deck scroll handler, which re-selected the
@@ -338,7 +338,6 @@ footer .bar{background:#111;color:#e9ecec;text-align:center;padding:16px;font-si
     if (!card.classList.contains('active')) {
       e.preventDefault();
       select(cards.indexOf(card));
-      card.classList.add('active');
     }
   });
   deck.addEventListener('pointerdown', function (e) { downX = e.clientX; dragged = false; });
