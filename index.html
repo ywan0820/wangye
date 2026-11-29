@@ -319,9 +319,10 @@ footer .bar{background:#111;color:#e9ecec;text-align:center;padding:16px;font-si
   /* work deck: swipe / arrows / click to select */
   var deck = document.getElementById('deck');
   var dots = Array.prototype.slice.call(document.getElementById('dots').children);
-  var active = 0, downX = 0, dragged = false, settleTimer = 0, programmatic = false;
+  var active = 0, downX = 0, dragged = false, settleTimer = 0, programmatic = false, selScrollLeft = 0;
   function select(i, scroll) {
     active = (i + cards.length) % cards.length;
+    selScrollLeft = deck.scrollLeft;
     cards.forEach(function (c, k) { c.classList.toggle('active', k === active); });
     dots.forEach(function (d, k) { d.classList.toggle('on', k === active); });
     if (scroll !== false) {
@@ -344,7 +345,10 @@ footer .bar{background:#111;color:#e9ecec;text-align:center;padding:16px;font-si
   deck.addEventListener('scroll', function () {
     clearTimeout(settleTimer);
     settleTimer = setTimeout(function () {
-      if (programmatic) { programmatic = false; return; }
+      if (programmatic) { programmatic = false; selScrollLeft = deck.scrollLeft; return; }
+      /* a small nudge (e.g. the page-scroll wheel passing over the deck) must
+         not steal the highlight — only a real move re-selects the nearest card */
+      if (Math.abs(deck.scrollLeft - selScrollLeft) < 200) return;
       var best = 0, bd = 1e9;
       cards.forEach(function (c, k) {
         var d = Math.abs(c.getBoundingClientRect().left + c.offsetWidth / 2 - window.innerWidth / 2);
