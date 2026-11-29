@@ -319,22 +319,32 @@ footer .bar{background:#111;color:#e9ecec;text-align:center;padding:16px;font-si
   /* work deck: swipe / arrows / click to select */
   var deck = document.getElementById('deck');
   var dots = Array.prototype.slice.call(document.getElementById('dots').children);
-  var active = 0, downX = 0, dragged = false, settleTimer = 0;
+  var active = 0, downX = 0, dragged = false, settleTimer = 0, programmatic = false;
   function select(i, scroll) {
     active = (i + cards.length) % cards.length;
     cards.forEach(function (c, k) { c.classList.toggle('active', k === active); });
     dots.forEach(function (d, k) { d.classList.toggle('on', k === active); });
-    if (scroll !== false) { cards[active].scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' }); }
+    if (scroll !== false) {
+      /* only scroll when the card isn't already fully in view — at wide widths
+         all three fit, and scrolling would just nudge the deck and fight the
+         highlight */
+      var card = cards[active];
+      var dr = deck.getBoundingClientRect(), cr = card.getBoundingClientRect();
+      if (cr.left < dr.left - 1 || cr.right > dr.right + 1) {
+        programmatic = true;
+        card.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+      }
+    }
   }
-  /* Clicking a card 2 away used to stop on the middle card: the smooth scroll
-     past it fired this handler, which re-selected the card nearest the centre.
-     The old fix ignored scroll events for a fixed 900ms, but a long smooth
-     scroll (or the snap that follows it) can outlast that window. Now the
-     highlight only updates once the deck has sat still for a moment — by then
-     the scroll has landed on its target, so the middle card never steals it. */
+  /* A click or arrow sets the highlight immediately; the deck scroll that
+     follows must not re-select the card nearest the centre — at wide widths
+     that is always the middle card, so every click was undone a moment later.
+     The highlight only follows the scroll when the user is the one scrolling
+     (a drag or a wheel), and only once the deck has sat still. */
   deck.addEventListener('scroll', function () {
     clearTimeout(settleTimer);
     settleTimer = setTimeout(function () {
+      if (programmatic) { programmatic = false; return; }
       var best = 0, bd = 1e9;
       cards.forEach(function (c, k) {
         var d = Math.abs(c.getBoundingClientRect().left + c.offsetWidth / 2 - window.innerWidth / 2);
@@ -355,7 +365,8 @@ footer .bar{background:#111;color:#e9ecec;text-align:center;padding:16px;font-si
       select(cards.indexOf(card));
     }
   });
-  deck.addEventListener('pointerdown', function (e) { downX = e.clientX; dragged = false; });
+  deck.addEventListener('pointerdown', function (e) { downX = e.clientX; dragged = false; programmatic = false; });
+  deck.addEventListener('wheel', function () { programmatic = false; }, { passive: true });
   deck.addEventListener('pointermove', function (e) {
     if (e.buttons && Math.abs(e.clientX - downX) > 8) dragged = true;
   });
