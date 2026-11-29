@@ -43,6 +43,14 @@ a{color:inherit;text-decoration:none;cursor:none}
 .cloud-sea{-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 8%);mask-image:linear-gradient(to bottom,transparent 0,#000 8%)}
 
 /* work: horizontal swipe cards */
+.cats{position:relative;z-index:4;background:transparent;color:#e9ecec;padding:12vh 4vw;overflow:hidden}
+.cats-line{position:absolute;left:50%;top:0;bottom:0;width:1px;background:rgba(233,236,236,0.35)}
+.cat{position:relative;width:50%;font-family:Archivo,sans-serif;font-weight:700;font-size:clamp(30px,4.5vw,58px);line-height:1.1;margin:13vh 0}
+.cat-l{margin-right:auto;text-align:right;padding-right:56px}
+.cat-r{margin-left:auto;text-align:left;padding-left:56px}
+.cat-l::after{content:'';position:absolute;right:-6px;top:50%;width:12px;height:12px;margin-top:-6px;border-radius:50%;background:#e9ecec}
+.cat-r::after{content:'';position:absolute;left:-6px;top:50%;width:12px;height:12px;margin-top:-6px;border-radius:50%;background:#e9ecec}
+@media (max-width:760px){.cat-l{padding-right:36px}.cat-r{padding-left:36px}}
 .work{background:transparent;color:#e9ecec;padding:10vh 0 12vh;position:relative;z-index:4}
 .work-head{padding:0 4vw;display:flex;justify-content:flex-end}
 .arrows{display:flex;gap:12px}
@@ -140,6 +148,13 @@ footer .bar{background:#111;color:#e9ecec;text-align:center;padding:16px;font-si
 <section class="clouds" id="clouds">
 </section>
 </div>
+
+<section class="cats" id="cats">
+  <div class="cats-line"></div>
+  <div class="cat cat-l rv" data-nogate="1" data-dx="-1" data-dy="0" data-mag="0.5">交互装置</div>
+  <div class="cat cat-r rv" data-nogate="1" data-dx="1" data-dy="0" data-mag="0.5">灯光设计</div>
+  <div class="cat cat-l rv" data-nogate="1" data-dx="-1" data-dy="0" data-mag="0.5">UI界面</div>
+</section>
 
 <section class="work" id="work">
   <div class="work-head">
@@ -273,7 +288,7 @@ footer .bar{background:#111;color:#e9ecec;text-align:center;padding:16px;font-si
   });
   /* resume pieces: remember each piece's layout top (unaffected by its own
      transform); re-measure on resize and once fonts settle. */
-  var resumeEls = Array.prototype.slice.call(document.querySelectorAll('.about .rv'));
+  var resumeEls = Array.prototype.slice.call(document.querySelectorAll('.rv'));
   function resumeTop(el) { var t = 0, n = el; while (n) { t += n.offsetTop; n = n.offsetParent; } return t; }
   var stageEl = document.querySelector('.about-stage');
   var stageTop = 0, stageH = 0;
@@ -326,7 +341,10 @@ footer .bar{background:#111;color:#e9ecec;text-align:center;padding:16px;font-si
     var pBall = smooth(clamp((sp - 0.6) / 0.4, 0, 1));
     resumeEls.forEach(function (el) {
       var topVp = el._top - y;
-      var p = clamp((vh - topVp) / (vh * 0.45), 0, 1) * pBall;
+      var p = clamp((vh - topVp) / (vh * 0.45), 0, 1);
+      /* cats items sit on the black ball itself, so they must not wait for
+         it to shrink — only the About pieces are gated by pBall. */
+      if (!el.hasAttribute('data-nogate')) p = p * pBall;
       var e = smooth(p);
       var dx = parseFloat(el.getAttribute('data-dx') || '0');
       var dy = parseFloat(el.getAttribute('data-dy') || '0');
