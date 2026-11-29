@@ -59,9 +59,9 @@ nav a:hover span{transform:translateY(-100%)}
 .deck{display:flex;gap:3vw;padding:6vh 4vw 2vh;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;cursor:grab}
 .deck:active{cursor:grabbing}
 .deck::-webkit-scrollbar{display:none}
-.card{flex:0 0 min(560px,78vw);scroll-snap-align:center;border-radius:20px;overflow:hidden;background:#1b1d1d;border:1px solid rgba(233,236,236,.12);transition:transform 1.2s cubic-bezier(.22,1,.36,1),opacity 1.2s,border-color .3s;opacity:.55}
+.card{flex:0 0 min(560px,78vw);scroll-snap-align:center;border-radius:20px;overflow:hidden;background:#1b1d1d;border:1px solid rgba(233,236,236,.12);transition:transform 1.4s cubic-bezier(.22,1,.36,1),opacity 1.4s,border-color .3s;opacity:.55}
 .deck .card.pre{opacity:0;transform:translateY(130px)}
-.work-head h2{transition:transform 1.2s cubic-bezier(.22,1,.36,1),opacity 1.2s}
+.work-head h2{transition:transform 1.4s cubic-bezier(.22,1,.36,1),opacity 1.4s}
 .work-head h2.pre{opacity:0;transform:translateY(110px)}
 .card.active{opacity:1;transform:scale(1.02);border-color:rgba(233,236,236,.5)}
 .card .thumb{aspect-ratio:16/10;position:relative;overflow:hidden}
@@ -193,8 +193,8 @@ footer .bar{background:#111;color:#e9ecec;text-align:center;padding:16px;font-si
     var vh = window.innerHeight, y = window.scrollY;
     /* hero: title drifts up and fades, image grows */
     var hero = document.querySelector('.hero');
-    var hp = clamp(y / 300, 0, 1);
-    heroTitle.style.transform = 'translateY(' + (-hp * 220) + 'px)';
+    var hp = clamp(y / 220, 0, 1);
+    heroTitle.style.transform = 'translateY(' + (-hp * 180) + 'px) scale(' + (1 - hp * 0.06) + ')';
     heroTitle.style.opacity = String(1 - hp);
     var r = heroImg.getBoundingClientRect();
     var ip = clamp((vh - r.top) / (vh + r.height), 0, 1);
@@ -206,7 +206,8 @@ footer .bar{background:#111;color:#e9ecec;text-align:center;padding:16px;font-si
     for (var i = 0; i < n; i++) chars[i].style.color = (i / n < pp) ? '#111111' : '#c2c6c6';
     /* about title moves slower than the page (parallax) */
     var ar = aboutTitle.getBoundingClientRect();
-    aboutTitle.style.transform = 'translateY(' + ((ar.top + ar.height / 2 - vh / 2) * 0.5) + 'px)';
+    /* negative factor: the title drifts DOWN as you scroll, so it moves at half speed */
+    aboutTitle.style.transform = 'translateY(' + (-(ar.top + ar.height / 2 - vh / 2) * 0.5) + 'px)';
   }
   var ticking = false;
   function requestTick() { if (!ticking) { ticking = true; requestAnimationFrame(function () { onScroll(); ticking = false; }); } }
@@ -219,21 +220,31 @@ footer .bar{background:#111;color:#e9ecec;text-align:center;padding:16px;font-si
   var cards = Array.prototype.slice.call(document.querySelectorAll('.card'));
   head.classList.add('pre');
   cards.forEach(function (c) { c.classList.add('pre'); });
-  var io = new IntersectionObserver(function (entries) {
-    entries.forEach(function (e) {
-      if (e.isIntersecting) {
-        var el = e.target, d = parseInt(el.dataset.i || '0', 10) * 250;
-        io.unobserve(el);
-        setTimeout(function () {
-          el.classList.remove('pre');
-          /* after the entrance, restore a quick transition so clicks feel instant */
-          setTimeout(function () { el.style.transition = 'transform .5s cubic-bezier(.22,1,.36,1),opacity .5s,border-color .3s'; }, 1300);
-        }, d);
+  function reveal(el, d) {
+    setTimeout(function () {
+      el.classList.remove('pre');
+      /* after the entrance, restore a quick transition so clicks feel instant */
+      if (el.classList.contains('card')) {
+        setTimeout(function () { el.style.transition = 'transform .5s cubic-bezier(.22,1,.36,1),opacity .5s,border-color .3s'; }, 1500);
       }
-    });
-  }, { threshold: 0.3 });
-  io.observe(head);
-  cards.forEach(function (c, i) { c.dataset.i = i; io.observe(c); });
+    }, d);
+  }
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) {
+          var el = e.target;
+          io.unobserve(el);
+          reveal(el, parseInt(el.dataset.i || '0', 10) * 400);
+        }
+      });
+    }, { threshold: 0.3 });
+    io.observe(head);
+    cards.forEach(function (c, i) { c.dataset.i = i; io.observe(c); });
+  } else {
+    reveal(head, 0);
+    cards.forEach(function (c, i) { reveal(c, i * 400); });
+  }
 
   /* work deck: swipe / arrows / click to select */
   var deck = document.getElementById('deck');
