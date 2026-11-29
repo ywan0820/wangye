@@ -124,22 +124,22 @@ footer .bar{background:#111;color:#e9ecec;text-align:center;padding:16px;font-si
     <div class="arrows"><button id="prevBtn" type="button" aria-label="上一个">←</button><button id="nextBtn" type="button" aria-label="下一个">→</button></div>
   </div>
   <div class="deck" id="deck">
-    <a class="card active" href="projects/reed-to-meet/index.html">
+    <a class="card" href="projects/reed-to-meet/index.html">
       <div class="thumb"><img src="assets/reed-to-meet.webp" alt="Reed to Meet — Wolli Creek station installation" loading="lazy" decoding="async"><b>(01)</b></div>
       <div class="body"><h3>Reed to Meet</h3>
       <p>Wolli Creek 车站的互动芦苇装置，让路过的人通过触摸点亮芦苇，开启一次自然的邻里互动。</p>
       <span class="go">查看作品 →</span></div>
     </a>
-    <a class="card" href="projects/chorus/index.html">
-      <div class="thumb"><img src="assets/chorus.webp" alt="Chorus — karaoke with friends" loading="lazy" decoding="async"><b>(02)</b></div>
-      <div class="body"><h3>Chorus</h3>
-      <p>为线下 K 歌聚会设计的手机应用，朋友们可以邀请搭档轮唱，也可以作为听众为彼此应援。</p>
-      <span class="go">查看作品 →</span></div>
-    </a>
     <a class="card" href="projects/tick/index.html">
-      <div class="thumb"><img src="assets/tick.webp" alt="Tick — shared studio lighting" loading="lazy" decoding="async"><b>(03)</b></div>
+      <div class="thumb"><img src="assets/tick.webp" alt="Tick — shared studio lighting" loading="lazy" decoding="async"><b>(02)</b></div>
       <div class="body"><h3>Tick 刻光</h3>
       <p>为共享工作室设计的灯具，用逐格亮起的灯光记录专注时间，也让同桌知道何时方便交谈。</p>
+      <span class="go">查看作品 →</span></div>
+    </a>
+    <a class="card" href="projects/chorus/index.html">
+      <div class="thumb"><img src="assets/chorus.webp" alt="Chorus — karaoke with friends" loading="lazy" decoding="async"><b>(03)</b></div>
+      <div class="body"><h3>Chorus</h3>
+      <p>为线下 K 歌聚会设计的手机应用，朋友们可以邀请搭档轮唱，也可以作为听众为彼此应援。</p>
       <span class="go">查看作品 →</span></div>
     </a>
   </div>
@@ -311,7 +311,7 @@ footer .bar{background:#111;color:#e9ecec;text-align:center;padding:16px;font-si
   var active = 0, downX = 0, dragged = false, programmaticUntil = 0;
   function select(i, scroll) {
     active = (i + cards.length) % cards.length;
-    cards.forEach(function (c, k) { c.classList.toggle('active', k === active); });
+    cards.forEach(function (c, k) { if (k !== active) c.classList.remove('active'); });
     dots.forEach(function (d, k) { d.classList.toggle('on', k === active); });
     /* Clicking a card 2 away used to stop on the middle card: the smooth
        scroll past it fired the deck scroll handler, which re-selected the
@@ -329,7 +329,17 @@ footer .bar{background:#111;color:#e9ecec;text-align:center;padding:16px;font-si
     if (best !== active) select(best, false);
   }, { passive: true });
   deck.addEventListener('click', function (e) {
-    if (e.detail && dragged) e.preventDefault();
+    var card = e.target.closest('.card');
+    if (!card || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+    if (e.detail && dragged) {
+      e.preventDefault();
+      return;
+    }
+    if (!card.classList.contains('active')) {
+      e.preventDefault();
+      select(cards.indexOf(card));
+      card.classList.add('active');
+    }
   });
   deck.addEventListener('pointerdown', function (e) { downX = e.clientX; dragged = false; });
   deck.addEventListener('pointermove', function (e) {
