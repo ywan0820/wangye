@@ -124,24 +124,24 @@ footer .bar{background:#111;color:#e9ecec;text-align:center;padding:16px;font-si
     <div class="arrows"><button id="prevBtn" type="button" aria-label="上一个">←</button><button id="nextBtn" type="button" aria-label="下一个">→</button></div>
   </div>
   <div class="deck" id="deck">
-    <article class="card active" data-url="">
+    <a class="card active" href="projects/reed-to-meet/index.html">
       <div class="thumb"><img src="assets/reed-to-meet.webp" alt="Reed to Meet — Wolli Creek station installation" loading="lazy" decoding="async"><b>(01)</b></div>
       <div class="body"><h3>Reed to Meet</h3>
       <p>Wolli Creek 车站的互动芦苇装置，让路过的人通过触摸点亮芦苇，开启一次自然的邻里互动。</p>
       <span class="go">查看作品 →</span></div>
-    </article>
-    <article class="card" data-url="">
+    </a>
+    <a class="card" href="projects/chorus/index.html">
       <div class="thumb"><img src="assets/chorus.webp" alt="Chorus — karaoke with friends" loading="lazy" decoding="async"><b>(02)</b></div>
       <div class="body"><h3>Chorus</h3>
       <p>为线下 K 歌聚会设计的手机应用，朋友们可以邀请搭档轮唱，也可以作为听众为彼此应援。</p>
       <span class="go">查看作品 →</span></div>
-    </article>
-    <article class="card" data-url="">
+    </a>
+    <a class="card" href="projects/tick/index.html">
       <div class="thumb"><img src="assets/tick.webp" alt="Tick — shared studio lighting" loading="lazy" decoding="async"><b>(03)</b></div>
       <div class="body"><h3>Tick 刻光</h3>
       <p>为共享工作室设计的灯具，用逐格亮起的灯光记录专注时间，也让同桌知道何时方便交谈。</p>
       <span class="go">查看作品 →</span></div>
-    </article>
+    </a>
   </div>
   <div class="dots" id="dots"><i class="on"></i><i></i><i></i></div>
 </section>
@@ -328,15 +328,13 @@ footer .bar{background:#111;color:#e9ecec;text-align:center;padding:16px;font-si
     });
     if (best !== active) select(best, false);
   }, { passive: true });
-  cards.forEach(function (c, k) {
-    c.addEventListener('click', function () {
-      if (dragged) return;
-      if (k === active && c.dataset.url) window.open(c.dataset.url, '_blank');
-      else select(k);
-    });
+  deck.addEventListener('click', function (e) {
+    if (e.detail && dragged) e.preventDefault();
   });
   deck.addEventListener('pointerdown', function (e) { downX = e.clientX; dragged = false; });
-  deck.addEventListener('pointermove', function (e) { if (Math.abs(e.clientX - downX) > 8) dragged = true; });
+  deck.addEventListener('pointermove', function (e) {
+    if (e.buttons && Math.abs(e.clientX - downX) > 8) dragged = true;
+  });
   document.getElementById('prevBtn').addEventListener('click', function () { select(active - 1); });
   document.getElementById('nextBtn').addEventListener('click', function () { select(active + 1); });
   dots.forEach(function (d, k) { d.addEventListener('click', function () { select(k); }); });

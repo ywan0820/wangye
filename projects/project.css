@@ -1,0 +1,5 @@
+* { box-sizing: border-box; }
+body { margin: 0; background: #080808; color: white; font-family: system-ui, sans-serif; }
+main img { display: block; width: 100%; height: auto; }
+nav { position: fixed; z-index: 1; top: max(10px, env(safe-area-inset-top)); right: max(12px, env(safe-area-inset-right)); display: flex; gap: 6px; }
+nav a, nav button { color: white; background: rgba(20,20,20,.82); border: 1px solid #777; border-radius: 24px; padding: 7px 12px; text-decoration: none; font: 13px/1.4 system-ui, sans-serif; cursor: pointer; }
